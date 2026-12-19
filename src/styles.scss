@@ -1,13 +1,33 @@
-/* Glassmorphism design system — PeachWeb replica */
+/* PeachWeb visual identity — deep indigo, electric cyan, serif-italic accents.
+   Palette sampled from peachweb.io: #20174e dominant, #120644 deep,
+   #00f0ff / #00e2ff cyan, #5328ff violet (sparing), #c3b3ff / #f6f5ff lavender.
+   Neue Haas Display (proprietary) is approximated with Inter light/regular. */
 :root {
-  --abyss: #050816;
-  --ocean-navy: #0b132b;
-  --glass: rgba(15, 23, 42, 0.52);
-  --glass-border: rgba(255, 255, 255, 0.11);
-  --peach-gradient: linear-gradient(135deg, #ff7e5f 0%, #feb47b 50%, #ec4899 100%);
-  --cyan: #38bdf8;
-  --text: #f1f5f9;
-  --muted: #cbd5e1;
+  --abyss: #120644;
+  --indigo: #20174e;
+  --indigo-deep: #120644;
+  --violet: #5328ff;
+  --cyan: #00f0ff;
+  --cyan-2: #00e2ff;
+  --peach: #ffb59a;
+  --coral: #ff7a59;
+  --coral-pink: #ff6fae;
+  --magenta: #ff4fd8;
+  --lavender: #c3b3ff;
+  --lavender-light: #f6f5ff;
+  --glass: rgba(32, 23, 78, 0.55);
+  --glass-border: rgba(195, 179, 255, 0.18);
+  --text: #ffffff;
+  --muted: #c9c0ee;
+  /* Generous card radii, as on the original (24-32px). */
+  --radius-card-sm: 24px;
+  --radius-card: 28px;
+  --radius-card-lg: 32px;
+  --radius-pill: 100px;
+  /* Legacy token names kept working for sections, remapped to the new identity. */
+  --ocean-navy: #20174e;
+  --peach-gradient: linear-gradient(92deg, #ffb59a 0%, #ff6fae 38%, #8b6bff 72%, #00f0ff 100%);
+  --accent-gradient: var(--peach-gradient);
 }
 
 * { box-sizing: border-box; }
@@ -21,24 +41,55 @@ html.lenis, html.lenis body { height: auto; }
 
 body {
   margin: 0;
-  background: var(--abyss);
+  background:
+    radial-gradient(ellipse 90% 55% at 72% -10%, rgba(83, 40, 255, 0.18), transparent 62%),
+    radial-gradient(ellipse 70% 50% at 12% 8%, rgba(0, 226, 255, 0.07), transparent 60%),
+    var(--abyss);
+  background-color: var(--abyss);
   color: var(--text);
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.55;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
 h1, h2, h3 {
-  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+
+/* Very large, light/thin headings with tight leading, as on the original;
+   italic serif accent words come from .serif-accent below. */
+h1 {
+  font-size: clamp(2.9rem, 6.5dvw, 6.75rem);
+  font-weight: 300;
+  line-height: 1.0;
 }
 
 h2 {
-  font-size: clamp(2rem, 4.5vw, 3.4rem);
-  line-height: 1.12;
-  letter-spacing: -0.03em;
+  font-size: clamp(2.1rem, 4.6vw, 3.6rem);
+  font-weight: 300;
+  line-height: 1.07;
   margin: 0.5rem 0 0;
-  color: #fff;
-  font-weight: 800;
+}
+
+h3 {
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+p { font-weight: 300; }
+
+/* Instrument Serif italic accent words inside headings, as on the original. */
+.serif-accent {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  font-size: 0.92em;
 }
 
 .section {
@@ -48,8 +99,8 @@ h2 {
 }
 
 .eyebrow {
-  color: #7dd3fc;
-  font-weight: 700;
+  color: var(--cyan);
+  font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   font-size: 0.8rem;
@@ -59,13 +110,14 @@ h2 {
 .glass {
   background: var(--glass);
   border: 1px solid var(--glass-border);
-  border-radius: 24px;
+  border-radius: var(--radius-card);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
 }
 
+/* Cyan-to-violet gradient text (class name kept for existing sections). */
 .grad-text {
-  background: var(--peach-gradient);
+  background: var(--accent-gradient);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -75,34 +127,48 @@ h2 {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.65rem 1.25rem;
-  border-radius: 999px;
-  font-weight: 700;
+  padding: 0.65rem 1.35rem;
+  border-radius: var(--radius-pill);
+  font-weight: 500;
   font-size: 0.95rem;
+  letter-spacing: -0.01em;
   text-decoration: none;
   pointer-events: auto;
-  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease,
+    border-color 0.25s ease, color 0.25s ease;
   white-space: nowrap;
 }
-.btn.large { padding: 0.95rem 1.9rem; font-size: 1.05rem; }
+.btn.large { padding: 0.95rem 2rem; font-size: 1.05rem; }
+/* Primary: white pill, dark indigo text — cyan on hover. */
 .btn.primary {
-  background: var(--peach-gradient);
-  color: #fff;
-  box-shadow: 0 10px 34px rgba(236, 72, 153, 0.42);
+  background: #fff;
+  color: var(--indigo-deep);
+  box-shadow: 0 8px 32px rgba(0, 240, 255, 0.22);
 }
 .btn.primary:hover {
+  background: var(--cyan);
   transform: translateY(-2px);
-  box-shadow: 0 16px 42px rgba(236, 72, 153, 0.55);
+  box-shadow: 0 14px 42px rgba(0, 240, 255, 0.42);
 }
+/* Secondary: ghost / outline pill. */
 .btn.ghost {
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(246, 245, 255, 0.04);
+  border: 1px solid rgba(246, 245, 255, 0.38);
   color: #fff;
   backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
-.btn.ghost:hover { background: rgba(255, 255, 255, 0.14); transform: translateY(-2px); }
+.btn.ghost:hover {
+  background: rgba(0, 240, 255, 0.09);
+  border-color: rgba(0, 240, 255, 0.65);
+  transform: translateY(-2px);
+}
+.btn:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
 
-::selection { background: rgba(236, 72, 153, 0.55); }
+::selection { background: rgba(83, 40, 255, 0.65); color: #fff; }
 
 @media (max-width: 640px) {
   .section { padding: 4.5rem 0 2rem; width: calc(100vw - 28px); }

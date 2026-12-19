@@ -1,16 +1,27 @@
 import { Component, OnDestroy, OnInit, inject } from '@angular/core';
+import { PEACHWEB_CONFIG } from '../../core/config/peachweb-site.config';
 import { AssetLoaderService } from '../../core/services/asset-loader.service';
 import { ScrollOrchestratorService } from '../../core/services/scroll-orchestrator.service';
 import { PreloaderComponent } from '../../shared/components/preloader/preloader.component';
 import { NavbarComponent } from '../../shared/components/navbar/navbar.component';
 import { WebglCanvasComponent } from '../../shared/components/webgl-canvas/webgl-canvas.component';
 import { HeroSectionComponent } from './sections/hero-section.component';
-import { AwardsSocialComponent } from './sections/awards-social.component';
-import { FeaturesBentoComponent } from './sections/features-bento.component';
-import { UseCasesGridComponent } from './sections/use-cases-grid.component';
+import { IntroStepsComponent } from './sections/intro-steps.component';
+import { AwardsComponent } from './sections/awards.component';
+import { CtaBandComponent } from './sections/cta-band.component';
 import { ShowcaseGalleryComponent } from './sections/showcase-gallery.component';
-import { ExpertsFooterComponent } from './sections/experts-footer.component';
+import { UseCasesComponent } from './sections/use-cases.component';
+import { ExpertsComponent } from './sections/experts.component';
+import { KeywordMarqueeComponent } from './sections/keyword-marquee.component';
+import { FooterComponent } from './sections/footer.component';
 
+/**
+ * Homepage section order mirrors peachweb.io: centred hero over the
+ * jellyfish scene, intro (large heading, pastel portal, builder
+ * showcase, steps), awards, launch band, gallery, use cases,
+ * unlocking band, experts (+ steps), keyword marquee, final CTA band,
+ * footer.
+ */
 @Component({
   selector: 'app-home',
   standalone: true,
@@ -19,11 +30,14 @@ import { ExpertsFooterComponent } from './sections/experts-footer.component';
     NavbarComponent,
     WebglCanvasComponent,
     HeroSectionComponent,
-    AwardsSocialComponent,
-    FeaturesBentoComponent,
-    UseCasesGridComponent,
+    IntroStepsComponent,
+    AwardsComponent,
+    CtaBandComponent,
     ShowcaseGalleryComponent,
-    ExpertsFooterComponent,
+    UseCasesComponent,
+    ExpertsComponent,
+    KeywordMarqueeComponent,
+    FooterComponent,
   ],
   template: `
     <app-preloader />
@@ -31,11 +45,16 @@ import { ExpertsFooterComponent } from './sections/experts-footer.component';
     <app-navbar />
     <main class="scroll-layer">
       <app-hero-section />
-      <app-awards-social />
-      <app-features-bento />
-      <app-use-cases-grid />
+      <app-intro-steps />
+      <app-awards />
+      <app-cta-band [band]="config.launchBand" />
       <app-showcase-gallery />
-      <app-experts-footer />
+      <app-use-cases />
+      <app-cta-band [band]="config.unlockingBand" />
+      <app-experts />
+      <app-keyword-marquee />
+      <app-cta-band [band]="config.finalBand" />
+      <app-footer />
     </main>
   `,
   styles: [
@@ -45,13 +64,14 @@ import { ExpertsFooterComponent } from './sections/experts-footer.component';
         z-index: 10;
         pointer-events: none;
       }
-      .scroll-layer :is(a, button, .card, .tile, .chip, blockquote) {
+      .scroll-layer :is(a, button, .card, .tile, .chip, [data-interactive]) {
         pointer-events: auto;
       }
     `,
   ],
 })
 export class HomeComponent implements OnInit, OnDestroy {
+  protected readonly config = PEACHWEB_CONFIG;
   private readonly loader = inject(AssetLoaderService);
   private readonly scroll = inject(ScrollOrchestratorService);
 

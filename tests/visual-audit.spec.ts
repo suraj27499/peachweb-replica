@@ -112,3 +112,55 @@ test('mobile audit: no overflow at 390x844', async ({ page }) => {
   expect(shaderErrors, shaderErrors.join('\n')).toEqual([]);
   expect(errors, errors.join('\n')).toEqual([]);
 });
+
+test('alignment copy: nav order, three awards, marquee, footer, caption-free gallery', async ({ page }) => {
+  await serveBuild(page);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  await page.waitForFunction(() =>
+    document.querySelector('.preloader')?.classList.contains('hidden'),
+  );
+
+  // Login present top-right; centre pill order Product, Use Cases, Resources, Pricing.
+  await expect(page.getByRole('link', { name: 'Login', exact: true })).toHaveCount(1);
+  const navText = (await page.locator('.links').textContent()) ?? '';
+  const order = ['Product', 'Use Cases', 'Resources', 'Pricing'].map((l) => navText.indexOf(l));
+  expect(order.every((i) => i >= 0)).toBe(true);
+  expect([...order].sort((a, b) => a - b)).toEqual(order);
+
+  // Centred hero: thin title, subtitle, scroll cue; intro heading below.
+  await expect(page.locator('.hero-sub')).toHaveText('No-Code Builder for WebGL 3D Websites');
+  await expect(page.locator('.hero .cue')).toContainText('Scroll down & dive in');
+  await expect(
+    page.getByRole('heading', { name: /No-Code Builder for WebGL 3D Websites\./, level: 2 }),
+  ).toBeAttached();
+
+  // Three award cards; steps strip appears twice.
+  await expect(page.locator('.award-card')).toHaveCount(3);
+  await expect(page.getByText('Trusted by the Best')).toHaveCount(1);
+  await expect(page.getByText('Tell us About Yourself')).toHaveCount(2);
+
+  // Gallery: no filter chips, no captions; launch band CTA label exact.
+  await expect(page.locator('#showcase .chip')).toHaveCount(0);
+  await expect(page.locator('#showcase .tile h3')).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Browse 3D Websites', exact: true })).toHaveCount(1);
+  await expect(page.locator('.use-case-card')).toHaveCount(4);
+
+  // Fixed side elements: Awwwards tab + Need help pill.
+  await expect(page.locator('.awwwards-tab')).toHaveCount(1);
+  await expect(page.getByRole('button', { name: 'Need help?' })).toHaveCount(1);
+
+  // Keyword marquee present with all ten keywords.
+  for (const keyword of [
+    'Wow Factor', 'Stand Out', 'Captivate', 'Innovative', 'Best Visuals',
+    'Engaging', 'Interactive', 'WebGL', 'Cinematic', 'Storytelling',
+  ]) {
+    await expect(page.locator('.marquee .keyword', { hasText: keyword }).first()).toBeAttached();
+  }
+
+  // Footer: Home/Blog links present, copyright present.
+  const footerText = (await page.locator('#footer').textContent()) ?? '';
+  expect(footerText).toContain('Peach Worlds Ltd © 2025');
+  await expect(page.locator('#footer a', { hasText: /^Home$/ })).toHaveCount(1);
+  await expect(page.locator('#footer a', { hasText: /^Blog$/ })).toHaveCount(1);
+});
