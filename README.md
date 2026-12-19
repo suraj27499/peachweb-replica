@@ -33,13 +33,6 @@ to `screenshots/`. Run `npm run build` first. If Playwright's bundled
 Chromium is unavailable, `playwright.config.ts` falls back to a system
 sandbox Chromium when present; otherwise run `npx playwright install chromium`.
 
-## Live site
-
-Deployed to GitHub Pages on every push to `main` via
-`.github/workflows/deploy-pages.yml`:
-
-**https://suraj27499.github.io/peachweb-replica/**
-
 ## Architecture
 
 ```
